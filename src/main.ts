@@ -11,7 +11,7 @@ import { deepMerge } from 'utils/Util';
 import { ToolboxEvents } from 'Events';
 
 export default class ToolboxPlugin extends Plugin {
-	settings: ToolboxPluginSettings | undefined;
+	override settings: ToolboxPluginSettings | undefined;
 	events: ToolboxEvents | undefined;
 	minimalPlugins: {
 		[id: string]: MinimalPlugin;

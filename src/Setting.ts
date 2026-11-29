@@ -34,7 +34,7 @@ export class ToolboxPluginSettingTab extends PluginSettingTab {
 		this.plugin = plugin;
 	}
 
-	display() {
+	override display() {
 		const { containerEl } = this;
 		containerEl.empty();
 		const { settings } = this.plugin;

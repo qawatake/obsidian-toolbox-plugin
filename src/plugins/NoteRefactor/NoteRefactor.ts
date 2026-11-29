@@ -2,7 +2,6 @@ import {
 	TFile,
 	moment,
 	type Editor,
-	type MarkdownView,
 	Setting,
 	Notice,
 } from 'obsidian';
@@ -39,11 +38,7 @@ export class NoteRefactor extends MinimalPlugin implements MinimalPlugin {
 		this.addCommand({
 			id: 'split-file',
 			name: 'Extract current selection',
-			editorCheckCallback: (
-				checking: boolean,
-				editor: Editor,
-				_view: MarkdownView
-			) => {
+			editorCheckCallback: (checking: boolean, editor: Editor) => {
 				if (editor.getSelection().length === 0) return false;
 				if (checking) return true;
 				this.extract(editor);
