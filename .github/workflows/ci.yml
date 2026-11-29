@@ -1,0 +1,42 @@
+name: ci
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: ["main"]
+  schedule:
+    # Weekly, Monday 06:00 JST (Sunday 21:00 UTC): catch new advisories and breakage from new Obsidian releases.
+    - cron: "0 21 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        with:
+          version: 2026.8.3
+          install: true
+          cache: true
+      - run: pnpm install --frozen-lockfile
+      # mise.toml と package.json (packageManager / engines / @types/node) の pnpm・Node version がずれていないか
+      - run: node scripts/check-toolchain.mjs
+      # 全 action が commit SHA に pin されているか (tag 参照を新しく足すと落ちる)
+      - run: node scripts/check-actions-pinned.mjs
+      # main.js に bundle される runtime 依存 (dependencies) は low 以上、dev 依存を含む全体は high 以上
+      - run: pnpm audit --prod --audit-level=low
+      - run: pnpm audit --audit-level=high
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      # main.js に bundle された package が dependencies から辿れるか。devDependencies のままだと
+      # GitHub の preset rule が development-scoped として alert を auto-dismiss する
+      - run: node scripts/check-bundled-deps.mjs
