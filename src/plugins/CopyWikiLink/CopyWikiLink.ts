@@ -1,6 +1,6 @@
-import { MinimalPlugin } from "plugins/Shared";
-import { generateInternalLinkFrom } from "plugins/CopyWikiLink/Link";
 import { Notice } from "obsidian";
+import { generateInternalLinkFrom } from "plugins/CopyWikiLink/Link";
+import { MinimalPlugin } from "plugins/Shared";
 
 export class CopyWikiLink extends MinimalPlugin implements MinimalPlugin {
 	override onload(): void {

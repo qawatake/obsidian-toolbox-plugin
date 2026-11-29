@@ -1,7 +1,7 @@
-import * as CopyWikiLink from "./CopyWikiLink/CopyWikiLink";
-import * as NoteRefactor from "./NoteRefactor/NoteRefactor";
 import * as Cloudinary from "./Cloudinary/Cloudinary";
+import * as CopyWikiLink from "./CopyWikiLink/CopyWikiLink";
 import * as Gyazo from "./Gyazo/Gyazo";
+import * as NoteRefactor from "./NoteRefactor/NoteRefactor";
 import * as RandomGenerator from "./RandomGenerator/RandomGenerator";
 import type { IMinimalPlugin, MinimalPluginSettings } from "./Shared";
 

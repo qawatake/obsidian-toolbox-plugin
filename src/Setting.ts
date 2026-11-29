@@ -1,6 +1,6 @@
 import type ToolboxPlugin from "main";
+import { type App, PluginSettingTab, Setting } from "obsidian";
 import { MINIMAL_PLUGIN_LIST } from "plugins/MinimalPlugin";
-import { App, PluginSettingTab, Setting } from "obsidian";
 
 export interface ToolboxPluginSettings {
 	minimalPlugins: MinimalPluginMap;
