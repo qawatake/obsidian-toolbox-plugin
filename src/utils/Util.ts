@@ -52,7 +52,9 @@ export function deepMerge<T>(a: T, b: T): T {
 
 	const clone = shallowClone(a);
 	for (const key in a) {
-		clone[key] = deepMerge(a[key], b[key]);
+		// TS 5 narrows `a` and `b` to different intersections; index both with keyof T.
+		const k = key as keyof T;
+		clone[k] = deepMerge(a[k], b[k]);
 	}
 	for (const key in b) {
 		clone[key] = deepMerge(a[key], b[key]);
