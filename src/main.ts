@@ -1,14 +1,14 @@
-import { MINIMAL_PLUGIN_LIST } from 'plugins/MinimalPlugin';
-import type { MinimalPlugin } from 'plugins/Shared';
+import { MINIMAL_PLUGIN_LIST } from "plugins/MinimalPlugin";
+import type { MinimalPlugin } from "plugins/Shared";
 
-import { Plugin } from 'obsidian';
+import { Plugin } from "obsidian";
 import {
 	defaultSettings,
 	ToolboxPluginSettingTab,
 	type ToolboxPluginSettings,
-} from 'Setting';
-import { deepMerge } from 'utils/Util';
-import { ToolboxEvents } from 'Events';
+} from "Setting";
+import { deepMerge } from "utils/Util";
+import { ToolboxEvents } from "Events";
 
 export default class ToolboxPlugin extends Plugin {
 	override settings: ToolboxPluginSettings | undefined;
@@ -22,10 +22,10 @@ export default class ToolboxPlugin extends Plugin {
 		this.events = new ToolboxEvents();
 
 		this.registerEvent(
-			this.events.on('should-save', () => {
-				console.log('save!');
+			this.events.on("should-save", () => {
+				console.log("save!");
 				this.saveSettings();
-			})
+			}),
 		);
 
 		this.loadMinimalPlugins(this.settings, this.events);
@@ -46,9 +46,7 @@ export default class ToolboxPlugin extends Plugin {
 	enableMinimalPlugin(id: string) {
 		const { settings, events } = this;
 		if (settings === undefined || events === undefined) {
-			throw new Error(
-				`[ERROR in Toolbox] failed to fetch settings or events`
-			);
+			throw new Error(`[ERROR in Toolbox] failed to fetch settings or events`);
 		}
 		const info = MINIMAL_PLUGIN_LIST[id];
 		if (info === undefined) return;
@@ -85,7 +83,7 @@ export default class ToolboxPlugin extends Plugin {
 
 	private loadMinimalPlugins(
 		_settings: ToolboxPluginSettings,
-		_events: ToolboxEvents
+		_events: ToolboxEvents,
 	) {
 		Object.keys(MINIMAL_PLUGIN_LIST).forEach((id) => {
 			const minimalPlugin = this.settings?.minimalPlugins[id];

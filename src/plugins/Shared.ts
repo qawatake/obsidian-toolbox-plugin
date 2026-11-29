@@ -1,5 +1,5 @@
-import { EVENT_SHOULD_SAVE } from 'Events';
-import { App, Component, Events, Notice, type Command } from 'obsidian';
+import { EVENT_SHOULD_SAVE } from "Events";
+import { App, Component, Events, Notice, type Command } from "obsidian";
 
 export abstract class MinimalPlugin extends Component {
 	protected readonly app: App;
@@ -10,7 +10,7 @@ export abstract class MinimalPlugin extends Component {
 	constructor(
 		app: App,
 		data: MinimalPluginSettings | undefined,
-		events: Events
+		events: Events,
 	) {
 		super();
 		this.app = app;
@@ -30,9 +30,9 @@ export abstract class MinimalPlugin extends Component {
 		if (cb(this.data)) {
 			return this.data;
 		} else {
-			const msg = '[ERROR in Toolbox]: failed to load settings';
+			const msg = "[ERROR in Toolbox]: failed to load settings";
 			new Notice(msg);
-			console.log(msg, 'minimal plugin:', this, 'data:', this.data);
+			console.log(msg, "minimal plugin:", this, "data:", this.data);
 			throw new Error(msg);
 		}
 	}
@@ -49,7 +49,7 @@ export interface IMinimalPlugin {
 	new (
 		app: App,
 		settings: Record<string, unknown> | undefined,
-		events: Events
+		events: Events,
 	): MinimalPlugin;
 }
 
