@@ -1,8 +1,8 @@
-import { App, Modal, Notice } from "obsidian";
+import { type App, Modal, Notice } from "obsidian";
 import {
+	type Cloudinary,
 	formatCloudinaryUrl,
 	originalFileNameFromPublicId,
-	type Cloudinary,
 } from "./Cloudinary";
 import type {
 	CloudinaryResponseCallback,

@@ -5,8 +5,8 @@ import {
 	type UnknownObject,
 } from "plugins/Shared";
 import {
-	CloudinaryDirectApi,
 	type CloudinaryApi,
+	CloudinaryDirectApi,
 	type CloudinaryResponseCallback,
 	type CloudinaryResponseErrorCallback,
 } from "./CloudinaryApi";

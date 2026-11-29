@@ -1,5 +1,11 @@
 import { EVENT_SHOULD_SAVE } from "Events";
-import { App, Component, Events, Notice, type Command } from "obsidian";
+import {
+	type App,
+	type Command,
+	Component,
+	type Events,
+	Notice,
+} from "obsidian";
 
 export abstract class MinimalPlugin extends Component {
 	protected readonly app: App;

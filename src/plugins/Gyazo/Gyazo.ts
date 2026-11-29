@@ -5,8 +5,8 @@ import {
 	type UnknownObject,
 } from "plugins/Shared";
 import {
-	GyazoDirectApi,
 	type GyazoApi,
+	GyazoDirectApi,
 	type GyazoResponseCallback,
 	type GyazoResponseErrorCallback,
 } from "./GyazoApi";

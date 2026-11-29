@@ -1,4 +1,4 @@
-import { TFile, moment, type Editor, Setting, Notice } from "obsidian";
+import { type Editor, moment, Notice, Setting, TFile } from "obsidian";
 import {
 	MinimalPlugin,
 	type MinimalPluginSettings,

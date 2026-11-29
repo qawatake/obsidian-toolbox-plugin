@@ -1,14 +1,14 @@
-import { MINIMAL_PLUGIN_LIST } from "plugins/MinimalPlugin";
-import type { MinimalPlugin } from "plugins/Shared";
-
-import { Plugin } from "obsidian";
+import { ToolboxEvents } from "Events";
 import {
 	defaultSettings,
-	ToolboxPluginSettingTab,
 	type ToolboxPluginSettings,
+	ToolboxPluginSettingTab,
 } from "Setting";
+
+import { Plugin } from "obsidian";
+import { MINIMAL_PLUGIN_LIST } from "plugins/MinimalPlugin";
+import type { MinimalPlugin } from "plugins/Shared";
 import { deepMerge } from "utils/Util";
-import { ToolboxEvents } from "Events";
 
 export default class ToolboxPlugin extends Plugin {
 	override settings: ToolboxPluginSettings | undefined;
