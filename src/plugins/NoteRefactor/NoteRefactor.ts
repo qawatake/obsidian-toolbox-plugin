@@ -1,18 +1,12 @@
-import {
-	TFile,
-	moment,
-	type Editor,
-	Setting,
-	Notice,
-} from 'obsidian';
+import { TFile, moment, type Editor, Setting, Notice } from "obsidian";
 import {
 	MinimalPlugin,
 	type MinimalPluginSettings,
 	type UnknownObject,
-} from 'plugins/Shared';
-import { FileSuggest, FolderSuggest } from 'utils/suggesters/FileSuggester';
+} from "plugins/Shared";
+import { FileSuggest, FolderSuggest } from "utils/suggesters/FileSuggester";
 
-const DEFAULT_TEMPLATE = '{{content}}';
+const DEFAULT_TEMPLATE = "{{content}}";
 const CONTENT_SYNTAX = /{{content}}/g;
 const REGEXP_H1 = /# +([^\s][^\r\n]*)((\r?\n)|$)/;
 
@@ -23,9 +17,9 @@ interface NoteRefactorSettings extends MinimalPluginSettings {
 }
 
 export const DEFAULT_SETTINGS: NoteRefactorSettings = {
-	templatePath: '',
-	newFileFolderPath: '/',
-	fileNameFormat: 'YYMMDD-HHmmss',
+	templatePath: "",
+	newFileFolderPath: "/",
+	fileNameFormat: "YYMMDD-HHmmss",
 };
 
 export class NoteRefactor extends MinimalPlugin implements MinimalPlugin {
@@ -34,10 +28,10 @@ export class NoteRefactor extends MinimalPlugin implements MinimalPlugin {
 	override onload(): void {
 		this.settings = this.loadSettings(isNoteRefactorSettings);
 
-		console.log('NoteRefactor load');
+		console.log("NoteRefactor load");
 		this.addCommand({
-			id: 'split-file',
-			name: 'Extract current selection',
+			id: "split-file",
+			name: "Extract current selection",
 			editorCheckCallback: (checking: boolean, editor: Editor) => {
 				if (editor.getSelection().length === 0) return false;
 				if (checking) return true;
@@ -48,17 +42,17 @@ export class NoteRefactor extends MinimalPlugin implements MinimalPlugin {
 	}
 
 	override onunload(): void {
-		console.log('NoteRefactor unload');
+		console.log("NoteRefactor unload");
 	}
 
 	displaySettings(containerEl: HTMLElement): void {
 		const { settings } = this;
 		new Setting(containerEl)
-			.setName('Template file location')
+			.setName("Template file location")
 			.addSearch((component) => {
 				new FileSuggest(this.app, component.inputEl);
 				component
-					.setPlaceholder('Example: folder1/note')
+					.setPlaceholder("Example: folder1/note")
 					.setValue(settings.templatePath)
 					.onChange((path) => {
 						settings.templatePath = path;
@@ -67,11 +61,11 @@ export class NoteRefactor extends MinimalPlugin implements MinimalPlugin {
 			});
 
 		new Setting(containerEl)
-			.setName('Default location for new notes')
+			.setName("Default location for new notes")
 			.addSearch((component) => {
 				new FolderSuggest(this.app, component.inputEl);
 				component
-					.setPlaceholder('Example: folder1/folder2')
+					.setPlaceholder("Example: folder1/folder2")
 					.setValue(settings.newFileFolderPath)
 					.onChange((path) => {
 						settings.newFileFolderPath = path;
@@ -80,7 +74,7 @@ export class NoteRefactor extends MinimalPlugin implements MinimalPlugin {
 			});
 
 		new Setting(containerEl)
-			.setName('File name format')
+			.setName("File name format")
 			.addText((component) => {
 				component.setValue(settings.fileNameFormat).onChange((path) => {
 					settings.fileNameFormat = path;
@@ -100,14 +94,14 @@ export class NoteRefactor extends MinimalPlugin implements MinimalPlugin {
 	}
 
 	private async readTemplate(path: string): Promise<string> {
-		if (path === '') return DEFAULT_TEMPLATE;
+		if (path === "") return DEFAULT_TEMPLATE;
 		const file = this.app.vault.getAbstractFileByPath(path);
 		if (!(file instanceof TFile)) {
 			new Notice(
-				`[ERROR in Toolbox] failed to read template from path: ${path}`
+				`[ERROR in Toolbox] failed to read template from path: ${path}`,
 			);
 			throw new Error(
-				`[ERROR in Toolbox] failed to read template from path: ${path}`
+				`[ERROR in Toolbox] failed to read template from path: ${path}`,
 			);
 		}
 		return await this.app.vault.read(file);
@@ -119,28 +113,22 @@ export class NoteRefactor extends MinimalPlugin implements MinimalPlugin {
 
 	private get newFilePath(): string {
 		const { settings } = this;
-		return `${this.newFileFolderPath}/${(moment as any)(
-			moment.now()
-		).format(settings.fileNameFormat)}.md`;
+		return `${this.newFileFolderPath}/${(moment as any)(moment.now()).format(
+			settings.fileNameFormat,
+		)}.md`;
 	}
 
 	private get newFileFolderPath(): string {
 		const { settings } = this;
-		if (settings.newFileFolderPath !== '')
-			return settings.newFileFolderPath;
+		if (settings.newFileFolderPath !== "") return settings.newFileFolderPath;
 		const path = this.app.vault.config.newFileFolderPath;
-		return path === undefined ? '' : path;
+		return path === undefined ? "" : path;
 	}
 
 	// we cannot use metadataCache.getFileCache because cache for a new file has not been created yet.
 	private generateWikiLink(file: TFile, content: string): string {
 		const h1 = this.getH1(content);
-		return this.app.fileManager.generateMarkdownLink(
-			file,
-			'',
-			undefined,
-			h1
-		);
+		return this.app.fileManager.generateMarkdownLink(file, "", undefined, h1);
 	}
 
 	private getH1(content: string): string | undefined {
@@ -152,12 +140,12 @@ export class NoteRefactor extends MinimalPlugin implements MinimalPlugin {
 }
 
 function isNoteRefactorSettings(obj: unknown): obj is NoteRefactorSettings {
-	if (typeof obj !== 'object') return false;
+	if (typeof obj !== "object") return false;
 	if (obj === null) return false;
 
 	const { templatePath, fileNameFormat } =
 		obj as UnknownObject<NoteRefactorSettings>;
-	if (typeof templatePath !== 'string') return false;
-	if (typeof fileNameFormat !== 'string') return false;
+	if (typeof templatePath !== "string") return false;
+	if (typeof fileNameFormat !== "string") return false;
 	return true;
 }

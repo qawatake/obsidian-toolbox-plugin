@@ -1,13 +1,13 @@
-import { App, Modal, Notice } from 'obsidian';
+import { App, Modal, Notice } from "obsidian";
 import {
 	formatCloudinaryUrl,
 	originalFileNameFromPublicId,
 	type Cloudinary,
-} from './Cloudinary';
+} from "./Cloudinary";
 import type {
 	CloudinaryResponseCallback,
 	CloudinaryResponseErrorCallback,
-} from './CloudinaryApi';
+} from "./CloudinaryApi";
 
 export class ModalPublicUrl extends Modal {
 	private readonly plugin: Cloudinary;
@@ -29,12 +29,12 @@ export class ModalPublicUrl extends Modal {
 
 	private display(): HTMLInputElement {
 		const { contentEl } = this;
-		this.titleEl.textContent = 'Public URL';
+		this.titleEl.textContent = "Public URL";
 
-		const inputEl = contentEl.createEl('input', {
-			type: 'text',
+		const inputEl = contentEl.createEl("input", {
+			type: "text",
 			attr: {
-				style: 'width: 100%',
+				style: "width: 100%",
 			},
 		});
 		inputEl.focus();
@@ -42,7 +42,7 @@ export class ModalPublicUrl extends Modal {
 	}
 
 	private setHotkey(inputEl: HTMLInputElement) {
-		this.scope.register([], 'Enter', (evt) => {
+		this.scope.register([], "Enter", (evt) => {
 			(async () => {
 				evt.preventDefault();
 				const url = inputEl.value;
@@ -50,7 +50,7 @@ export class ModalPublicUrl extends Modal {
 					url,
 					{},
 					this.onCloudinaryResponseSuccess,
-					this.onCloudinaryResponseError
+					this.onCloudinaryResponseError,
 				);
 				this.close();
 			})();
@@ -58,25 +58,23 @@ export class ModalPublicUrl extends Modal {
 	}
 
 	private onCloudinaryResponseSuccess: CloudinaryResponseCallback = (
-		result
+		result,
 	) => {
 		const gotUrl = result.secure_url;
 		const formattedUrl = formatCloudinaryUrl(
 			gotUrl,
 			this.plugin.settings.defaultWidth,
-			this.plugin.settings.defaultFormat
+			this.plugin.settings.defaultFormat,
 		);
 		const originalFileName = originalFileNameFromPublicId(result.public_id);
-		navigator.clipboard.writeText(
-			`![${originalFileName}](${formattedUrl})`
-		);
+		navigator.clipboard.writeText(`![${originalFileName}](${formattedUrl})`);
 		new Notice(`Copy link for ${originalFileName}!`);
 	};
 
 	private onCloudinaryResponseError: CloudinaryResponseErrorCallback = (
-		err
+		err,
 	) => {
-		new Notice('[ERROR in Toolbox] failed to upload. See console.');
-		console.log('[ERROR in Toolbox] failed to upload.', err.error.message);
+		new Notice("[ERROR in Toolbox] failed to upload. See console.");
+		console.log("[ERROR in Toolbox] failed to upload.", err.error.message);
 	};
 }

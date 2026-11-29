@@ -1,5 +1,5 @@
-import { moment, Notice } from 'obsidian';
-import type { UnknownObject } from 'plugins/Shared';
+import { moment, Notice } from "obsidian";
+import type { UnknownObject } from "plugins/Shared";
 
 interface CloudinaryApiConfig {
 	cloudName: string;
@@ -21,7 +21,7 @@ export interface CloudinaryApi {
 		publicUrl: string,
 		options: Record<string, string>,
 		onSuccess: CloudinaryResponseCallback,
-		onError: CloudinaryResponseErrorCallback
+		onError: CloudinaryResponseErrorCallback,
 	): Promise<void>;
 	/**
 	 *
@@ -31,16 +31,16 @@ export interface CloudinaryApi {
 		file: File,
 		options: Record<string, string>,
 		onSuccess: CloudinaryResponseCallback,
-		onError: CloudinaryResponseErrorCallback
+		onError: CloudinaryResponseErrorCallback,
 	): Promise<void>;
 }
 
 export type CloudinaryResponseCallback = (
-	result: CloudinaryResponseResult
+	result: CloudinaryResponseResult,
 ) => void | Promise<void>;
 
 export type CloudinaryResponseErrorCallback = (
-	err: CloudinaryResponseError
+	err: CloudinaryResponseError,
 ) => void | Promise<void>;
 
 interface CloudinaryResponseError {
@@ -76,7 +76,7 @@ export class CloudinaryDirectApi implements CloudinaryApi {
 		fileData: string | File,
 		options: Record<string, string>,
 		success: CloudinaryResponseCallback,
-		error: CloudinaryResponseErrorCallback
+		error: CloudinaryResponseErrorCallback,
 	) {
 		const authSignature = await this.generateAuthSignature(options);
 		const formData = await this.generateFormData(fileData, {
@@ -86,7 +86,7 @@ export class CloudinaryDirectApi implements CloudinaryApi {
 		});
 		try {
 			const res = await fetch(this.cloudinaryUploadUrl, {
-				method: 'POST',
+				method: "POST",
 				body: formData,
 			});
 			const body = await res.json();
@@ -97,12 +97,12 @@ export class CloudinaryDirectApi implements CloudinaryApi {
 			} else if (isCloudinaryResponseError(body)) {
 				await error(body);
 			} else {
-				new Notice('[ERROR in Toolbox] failed to upload. See console.');
-				console.log('[ERROR in Toolbox]: unexpected error.', res.body);
+				new Notice("[ERROR in Toolbox] failed to upload. See console.");
+				console.log("[ERROR in Toolbox]: unexpected error.", res.body);
 			}
 		} catch (err) {
-			new Notice('[ERROR in Toolbox] failed to upload. See console.');
-			console.log('[ERROR in Toolbox]: unexpected error.', err);
+			new Notice("[ERROR in Toolbox] failed to upload. See console.");
+			console.log("[ERROR in Toolbox]: unexpected error.", err);
 		}
 	}
 
@@ -114,10 +114,10 @@ export class CloudinaryDirectApi implements CloudinaryApi {
 	 */
 	private async generateFormData(
 		fileData: File | string,
-		options: Record<string, string>
+		options: Record<string, string>,
 	): Promise<FormData> {
 		const formData = new FormData();
-		formData.append('file', fileData);
+		formData.append("file", fileData);
 		for (const [key, value] of Object.entries(options)) {
 			formData.append(key, value);
 		}
@@ -134,7 +134,7 @@ export class CloudinaryDirectApi implements CloudinaryApi {
 	 * @returns timestamp and signature
 	 */
 	private async generateAuthSignature(
-		options: Record<string, string>
+		options: Record<string, string>,
 	): Promise<CloudinaryAuthSignature> {
 		const timestamp = moment.now().toString();
 		const allOptions = {
@@ -146,19 +146,19 @@ export class CloudinaryDirectApi implements CloudinaryApi {
 				return a < b ? -1 : 1;
 			})
 			.map((entry) => `${entry[0]}=${entry[1]}`)
-			.join('&');
+			.join("&");
 		const sha1Input = sortedOptionsStr + this.apiSecret;
 
 		// https://cloudinary.com/documentation/upload_images#generating_authentication_signatures
 		// https://developer.mozilla.org/ja/docs/Web/API/SubtleCrypto/digest#%E3%83%80%E3%82%A4%E3%82%B8%E3%82%A7%E3%82%B9%E3%83%88%E5%80%A4%E3%82%9216%E9%80%B2%E6%96%87%E5%AD%97%E5%88%97%E3%81%AB%E5%A4%89%E6%8F%9B%E3%81%99%E3%82%8B
 		const hashBuffer = await crypto.subtle.digest(
-			'SHA-1',
-			new TextEncoder().encode(sha1Input)
+			"SHA-1",
+			new TextEncoder().encode(sha1Input),
 		);
 		const hashArray = Array.from(new Uint8Array(hashBuffer));
 		const hashHex = hashArray
-			.map((b) => b.toString(16).padStart(2, '0'))
-			.join('');
+			.map((b) => b.toString(16).padStart(2, "0"))
+			.join("");
 		return {
 			timestamp: timestamp,
 			signature: hashHex,
@@ -167,27 +167,27 @@ export class CloudinaryDirectApi implements CloudinaryApi {
 }
 
 function isCloudinaryResponseError(
-	obj: unknown
+	obj: unknown,
 ): obj is CloudinaryResponseError {
-	if (typeof obj !== 'object' || obj === null) return false;
+	if (typeof obj !== "object" || obj === null) return false;
 
 	const { error } = obj as UnknownObject<CloudinaryResponseError>;
-	if (typeof error !== 'object' || error === null) return false;
+	if (typeof error !== "object" || error === null) return false;
 
 	const { message } = error as UnknownObject<{ message: string }>;
-	if (typeof message !== 'string') return false;
+	if (typeof message !== "string") return false;
 
 	return true;
 }
 
 function isCloudinaryResponseResult(
-	obj: unknown
+	obj: unknown,
 ): obj is CloudinaryResponseResult {
-	if (typeof obj !== 'object' || obj === null) return false;
+	if (typeof obj !== "object" || obj === null) return false;
 
 	const { secure_url, public_id } =
 		obj as UnknownObject<CloudinaryResponseResult>;
-	if (typeof secure_url !== 'string') return false;
-	if (typeof public_id !== 'string') return false;
+	if (typeof secure_url !== "string") return false;
+	if (typeof public_id !== "string") return false;
 	return true;
 }

@@ -1,5 +1,5 @@
-import { Notice } from 'obsidian';
-import type { UnknownObject } from 'plugins/Shared';
+import { Notice } from "obsidian";
+import type { UnknownObject } from "plugins/Shared";
 
 export interface GyazoApi {
 	/**
@@ -13,7 +13,7 @@ export interface GyazoApi {
 		file: File,
 		options: Record<string, string>,
 		onSuccess: GyazoResponseCallback,
-		onError: GyazoResponseErrorCallback
+		onError: GyazoResponseErrorCallback,
 	): Promise<void>;
 }
 
@@ -31,7 +31,7 @@ export class GyazoDirectApi implements GyazoApi {
 		file: File,
 		options: Record<string, string>,
 		onSuccess: GyazoResponseCallback,
-		onError: GyazoResponseErrorCallback
+		onError: GyazoResponseErrorCallback,
 	): Promise<void> {
 		const formData = this.generateFormData(file, {
 			access_token: this.auth.accessToken,
@@ -40,7 +40,7 @@ export class GyazoDirectApi implements GyazoApi {
 
 		try {
 			const res = await fetch(this.uploadUrl, {
-				method: 'POST',
+				method: "POST",
 				body: formData,
 			});
 			const body = await res.json();
@@ -49,12 +49,12 @@ export class GyazoDirectApi implements GyazoApi {
 			} else if (isGyazoResponseError(body)) {
 				await onError(body);
 			} else {
-				new Notice('[ERROR in Toolbox] Unexpected error. See console.');
-				console.log('uncaught err:', body);
+				new Notice("[ERROR in Toolbox] Unexpected error. See console.");
+				console.log("uncaught err:", body);
 			}
 		} catch (err) {
-			new Notice('[ERROR in Toolbox] Unexpected error. See console.');
-			console.log('caught err:', err);
+			new Notice("[ERROR in Toolbox] Unexpected error. See console.");
+			console.log("caught err:", err);
 		}
 	}
 
@@ -66,10 +66,10 @@ export class GyazoDirectApi implements GyazoApi {
 	 */
 	private generateFormData(
 		file: File,
-		options: Record<string, string>
+		options: Record<string, string>,
 	): FormData {
 		const formData = new FormData();
-		formData.append('imagedata', file);
+		formData.append("imagedata", file);
 		Object.entries(options).forEach(([key, value]) => {
 			formData.append(key, value);
 		});
@@ -77,15 +77,15 @@ export class GyazoDirectApi implements GyazoApi {
 	}
 
 	private get uploadUrl(): string {
-		return 'https://upload.gyazo.com/api/upload';
+		return "https://upload.gyazo.com/api/upload";
 	}
 }
 
 export type GyazoResponseCallback = (
-	result: GyazoResponseResult
+	result: GyazoResponseResult,
 ) => void | Promise<void>;
 export type GyazoResponseErrorCallback = (
-	err: GyazoResponseError
+	err: GyazoResponseError,
 ) => void | Promise<void>;
 
 interface GyazoResponseResult {
@@ -103,25 +103,24 @@ interface GyazoResponseError {
 }
 
 function isGyazoResponseResult(obj: unknown): obj is GyazoResponseResult {
-	if (typeof obj !== 'object' || obj === null) return false;
+	if (typeof obj !== "object" || obj === null) return false;
 
 	const { image_id, permalink_url, thumb_url, url, type } =
 		obj as UnknownObject<GyazoResponseResult>;
-	if (typeof image_id !== 'string') return false;
-	if (typeof permalink_url !== 'string') return false;
-	if (typeof thumb_url !== 'string') return false;
-	if (typeof url !== 'string') return false;
-	if (typeof type !== 'string') return false;
+	if (typeof image_id !== "string") return false;
+	if (typeof permalink_url !== "string") return false;
+	if (typeof thumb_url !== "string") return false;
+	if (typeof url !== "string") return false;
+	if (typeof type !== "string") return false;
 	return true;
 }
 
 function isGyazoResponseError(obj: unknown): obj is GyazoResponseError {
-	if (typeof obj !== 'object' || obj === null) return false;
+	if (typeof obj !== "object" || obj === null) return false;
 
-	const { message, request, method } =
-		obj as UnknownObject<GyazoResponseError>;
-	if (typeof message !== 'string') return false;
-	if (typeof request !== 'string') return false;
-	if (typeof method !== 'string') return false;
+	const { message, request, method } = obj as UnknownObject<GyazoResponseError>;
+	if (typeof message !== "string") return false;
+	if (typeof request !== "string") return false;
+	if (typeof method !== "string") return false;
 	return true;
 }

@@ -1,6 +1,6 @@
-export * from 'obsidian';
+export * from "obsidian";
 
-declare module 'obsidian' {
+declare module "obsidian" {
 	interface App {
 		commands: CommandManager;
 		vault: Vault;

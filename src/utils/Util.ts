@@ -4,7 +4,7 @@ function shallowClone<T>(obj: T): T {
 
 export function deepClone<T>(obj: T): T {
 	if (obj === null) return obj;
-	if (typeof obj !== 'object') return obj;
+	if (typeof obj !== "object") return obj;
 
 	if (obj instanceof Array) {
 		const clone = new Array(obj.length);
@@ -33,7 +33,7 @@ export function deepMerge<T>(a: T, b: T): T {
 		throw new Error(`failed to deepMerge ${a} and ${b}`);
 	}
 
-	if (typeof b !== 'object') return deepClone(b);
+	if (typeof b !== "object") return deepClone(b);
 	if (b === null) {
 		return deepClone(a);
 	} else if (a === null) {

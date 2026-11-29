@@ -1,22 +1,22 @@
-import { Notice, Setting } from 'obsidian';
+import { Notice, Setting } from "obsidian";
 import {
 	MinimalPlugin,
 	type MinimalPluginSettings,
 	type UnknownObject,
-} from 'plugins/Shared';
+} from "plugins/Shared";
 import {
 	GyazoDirectApi,
 	type GyazoApi,
 	type GyazoResponseCallback,
 	type GyazoResponseErrorCallback,
-} from './GyazoApi';
+} from "./GyazoApi";
 
 interface GyazoSettings extends MinimalPluginSettings {
 	accessToken: string;
 }
 
 export const DEFAULT_SETTINGS: GyazoSettings = {
-	accessToken: '',
+	accessToken: "",
 };
 
 export class Gyazo extends MinimalPlugin {
@@ -24,15 +24,15 @@ export class Gyazo extends MinimalPlugin {
 	private api: GyazoApi | undefined;
 
 	override onload(): void {
-		console.log('Gyazo loaded');
+		console.log("Gyazo loaded");
 
 		this.settings = this.loadSettings(isGyazoSettings);
 
 		this.api = this.setApi();
 
 		this.addCommand({
-			id: 'gyazo-upload',
-			name: 'Upload to Gyazo',
+			id: "gyazo-upload",
+			name: "Upload to Gyazo",
 			callback: () => {
 				this.showImportDialog();
 			},
@@ -43,7 +43,7 @@ export class Gyazo extends MinimalPlugin {
 		let inputEl: HTMLInputElement;
 		let accessToken: string;
 		new Setting(containerEl)
-			.setName('Access Token')
+			.setName("Access Token")
 			.addText((component) => {
 				component.onChange((value) => {
 					accessToken = value;
@@ -51,9 +51,9 @@ export class Gyazo extends MinimalPlugin {
 				inputEl = component.inputEl;
 			})
 			.addButton((component) => {
-				component.setButtonText('Save').onClick(() => {
+				component.setButtonText("Save").onClick(() => {
 					this.settings.accessToken = accessToken;
-					inputEl.value = '';
+					inputEl.value = "";
 					this.api = this.setApi();
 					this.requestSaveSettings();
 				});
@@ -68,10 +68,10 @@ export class Gyazo extends MinimalPlugin {
 	}
 
 	private showImportDialog() {
-		const inputEl = createEl('input', { type: 'file' });
+		const inputEl = createEl("input", { type: "file" });
 
 		inputEl.multiple = true;
-		inputEl.addEventListener('change', async () => {
+		inputEl.addEventListener("change", async () => {
 			const files = inputEl.files;
 			this.handleImportedFiles(files);
 
@@ -95,10 +95,8 @@ export class Gyazo extends MinimalPlugin {
 			const { api } = this;
 			if (!api) return;
 
-			if (!file.type.startsWith('image/')) {
-				new Notice(
-					`[ERROR in Toolbox]: ${file.name} is not an image file.`
-				);
+			if (!file.type.startsWith("image/")) {
+				new Notice(`[ERROR in Toolbox]: ${file.name} is not an image file.`);
 				return;
 			}
 
@@ -106,27 +104,25 @@ export class Gyazo extends MinimalPlugin {
 				api.upload(
 					file,
 					{
-						app: 'Obsidian',
+						app: "Obsidian",
 					},
 					this.onGyazoResponseSuccess(linksToCopy),
-					this.onGyazoResponseError
-				)
+					this.onGyazoResponseError,
+				),
 			);
 			new Notice(`${file.name} uploaded!`);
 		}
 
 		await Promise.all(promises);
-		await navigator.clipboard.writeText(linksToCopy.join('\n'));
+		await navigator.clipboard.writeText(linksToCopy.join("\n"));
 		if (linksToCopy.length === 1) {
-			new Notice('Copy link!');
+			new Notice("Copy link!");
 		} else {
-			new Notice('Copy links!');
+			new Notice("Copy links!");
 		}
 	}
 
-	private onGyazoResponseSuccess(
-		linksToCopy: string[]
-	): GyazoResponseCallback {
+	private onGyazoResponseSuccess(linksToCopy: string[]): GyazoResponseCallback {
 		return (result) => {
 			const gyazoUrl = result.permalink_url;
 			const imageUrl = result.url;
@@ -136,14 +132,14 @@ export class Gyazo extends MinimalPlugin {
 	}
 
 	onGyazoResponseError: GyazoResponseErrorCallback = (err) => {
-		new Notice('[ERROR in Toolbox] failed to upload. See console.');
-		console.log('[ERROR in Toolbox] failed to upload.', err.message);
+		new Notice("[ERROR in Toolbox] failed to upload. See console.");
+		console.log("[ERROR in Toolbox] failed to upload.", err.message);
 	};
 }
 
 function isGyazoSettings(obj: unknown): obj is GyazoSettings {
-	if (typeof obj !== 'object' || obj === null) return false;
+	if (typeof obj !== "object" || obj === null) return false;
 	const { accessToken } = obj as UnknownObject<GyazoSettings>;
-	if (typeof accessToken !== 'string') return false;
+	if (typeof accessToken !== "string") return false;
 	return true;
 }

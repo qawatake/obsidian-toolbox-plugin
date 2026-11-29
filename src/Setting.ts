@@ -1,6 +1,6 @@
-import type ToolboxPlugin from 'main';
-import { MINIMAL_PLUGIN_LIST } from 'plugins/MinimalPlugin';
-import { App, PluginSettingTab, Setting } from 'obsidian';
+import type ToolboxPlugin from "main";
+import { MINIMAL_PLUGIN_LIST } from "plugins/MinimalPlugin";
+import { App, PluginSettingTab, Setting } from "obsidian";
 
 export interface ToolboxPluginSettings {
 	minimalPlugins: MinimalPluginMap;
@@ -40,7 +40,7 @@ export class ToolboxPluginSettingTab extends PluginSettingTab {
 		const { settings } = this.plugin;
 		if (!settings) return;
 
-		containerEl.createEl('h2', { text: 'Minimal Plugins' });
+		containerEl.createEl("h2", { text: "Minimal Plugins" });
 		Object.keys(MINIMAL_PLUGIN_LIST).forEach((id) => {
 			const info = MINIMAL_PLUGIN_LIST[id];
 			if (!info) return;
@@ -66,13 +66,13 @@ export class ToolboxPluginSettingTab extends PluginSettingTab {
 				});
 		});
 
-		containerEl.createEl('h2', { text: 'Settings' });
+		containerEl.createEl("h2", { text: "Settings" });
 		Object.keys(MINIMAL_PLUGIN_LIST).forEach((id) => {
 			const minimalPlugin = this.plugin.minimalPlugins[id];
 			if (!minimalPlugin) return;
 			const info = MINIMAL_PLUGIN_LIST[id];
 			if (!info?.defaultData) return;
-			containerEl.createEl('h3', { text: info.name });
+			containerEl.createEl("h3", { text: info.name });
 			minimalPlugin.displaySettings(containerEl);
 		});
 	}
