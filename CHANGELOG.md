@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.7](https://github.com/qawatake/obsidian-toolbox-plugin/compare/0.4.6...0.4.7) - 2026-12-18
+
+### Changes
+- Weekly dependency updates (2026-12-12, 6 commits) by @qawatake in https://github.com/qawatake/obsidian-toolbox-plugin/pull/13
+- deps: weekly dependency updates (2026-12-18) by @qawatake in https://github.com/qawatake/obsidian-toolbox-plugin/pull/15
+
 ## [0.4.6](https://github.com/qawatake/obsidian-toolbox-plugin/compare/0.4.5...0.4.6) - 2026-11-29
 
 ### Changes
